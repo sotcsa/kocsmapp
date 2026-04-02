@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budapesti Kocsmatérkép</title>
+  <link href="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@latest/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kocsmatérkép logó">
+          <rect x="4" y="8" width="20" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+          <path d="M10 8V5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="16" r="2" fill="currentColor"/>
+          <line x1="14" y1="18" x2="14" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Kocsmatérkép</span>
+        <span class="logo-badge">Budapest</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" id="geolocateBtn" title="Saját pozíció">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        </button>
+        <button class="btn-icon" id="shareBtn" title="Térkép megosztása">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+        </button>
+        <button class="btn-icon" data-theme-toggle title="Sötét/világos mód">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="searchInput" placeholder="Keresés név vagy cím alapján..." />
+    </div>
+    <div class="sidebar-filters">
+      <label class="filter-label">Értékelés:</label>
+      <div class="rating-filter">
+        <button class="filter-btn active" data-min="0">Mind</button>
+        <button class="filter-btn" data-min="4">4+</button>
+        <button class="filter-btn" data-min="4.5">4.5+</button>
+      </div>
+      <label class="filter-label" style="margin-top:8px">Típus:</label>
+      <div class="type-filter">
+        <button class="filter-btn type-btn active" data-type="all">Mind</button>
+        <button class="filter-btn type-btn" data-type="romkocsma">Romkocsma</button>
+        <button class="filter-btn type-btn" data-type="söröző">Söröző</button>
+        <button class="filter-btn type-btn" data-type="borozó">Borozó</button>
+        <button class="filter-btn type-btn" data-type="kocsma">Kocsma</button>
+      </div>
+    </div>
+    <div class="sidebar-count" id="pubCount">35 hely</div>
+    <div class="sidebar-list" id="pubList"></div>
+  </aside>
+
+  <!-- Map -->
+  <div id="map"></div>
+
+  <!-- Distance tool panel -->
+  <div class="distance-panel" id="distancePanel">
+    <div class="distance-header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L3 21M9 3h12v12"/></svg>
+      <span>Távolságmérő</span>
+      <button class="btn-close" id="closeMeasure">&times;</button>
+    </div>
+    <p class="distance-value" id="distanceValue">Kattints két pontra a térképen</p>
+    <button class="btn-small" id="clearMeasure">Törlés</button>
+  </div>
+
+  <!-- Measure toggle -->
+  <button class="measure-toggle" id="measureToggle" title="Távolságmérő">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L3 21M9 3h12v12"/></svg>
+  </button>
+
+  <!-- Share modal -->
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal">
+      <h3>Térkép megosztása</h3>
+      <p class="modal-desc">Másold ki a linket és oszd meg bárkivel:</p>
+      <div class="share-link-row">
+        <input type="text" id="shareLink" readonly />
+        <button class="btn-copy" id="copyBtn">Másolás</button>
+      </div>
+      <p class="copy-confirm" id="copyConfirm">Másolva!</p>
+      <button class="btn-close-modal" id="closeModal">&times;</button>
+    </div>
+  </div>
+
+  <script src="pubs.js"></script>
+  <script src="app.js"></script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
