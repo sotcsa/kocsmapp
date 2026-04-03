@@ -45,13 +45,44 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
       <input type="text" id="searchInput" placeholder="Keresés név vagy cím alapján..." />
     </div>
+    <div class="sidebar-district">
+      <select id="districtSelect" class="district-select">
+        <option value="all">Ugrás kerületre...</option>
+        <option value="5">V. kerület (Belváros)</option>
+        <option value="6">VI. kerület (Terézváros)</option>
+        <option value="7">VII. kerület (Erzsébetváros)</option>
+        <option value="8">VIII. kerület (Józsefváros)</option>
+        <option value="9">IX. kerület (Ferencváros)</option>
+        <option value="11">XI. kerület (Újbuda)</option>
+        <option value="14">XIV. kerület (Zugló)</option>
+      </select>
+    </div>
     <div class="sidebar-filters">
+      <div class="quick-filters" style="margin-bottom: 12px; display: flex; gap: 8px;">
+        <button class="filter-btn toggle-btn" id="favFilterBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> Kedvencek
+        </button>
+        <button class="filter-btn toggle-btn" id="openFilterBtn">
+          <span style="color: #4CAF50; font-size: 10px;">🟢</span> Most Nyitva
+        </button>
+      </div>
+
       <label class="filter-label">Értékelés:</label>
       <div class="rating-filter">
         <button class="filter-btn active" data-min="0">Mind</button>
         <button class="filter-btn" data-min="4">4+</button>
         <button class="filter-btn" data-min="4.5">4.5+</button>
       </div>
+      
+      <label class="filter-label" style="margin-top:8px">Árszínvonal:</label>
+      <div class="price-filter">
+        <button class="filter-btn price-btn active" data-price="all">Mind</button>
+        <button class="filter-btn price-btn" data-price="1">$</button>
+        <button class="filter-btn price-btn" data-price="2">$$</button>
+        <button class="filter-btn price-btn" data-price="3">$$$</button>
+        <button class="filter-btn price-btn" data-price="4">$$$$</button>
+      </div>
+
       <label class="filter-label" style="margin-top:8px">Típus:</label>
       <div class="type-filter">
         <button class="filter-btn type-btn active" data-type="all">Mind</button>
@@ -77,6 +108,17 @@
     </div>
     <p class="distance-value" id="distanceValue">Kattints két pontra a térképen</p>
     <button class="btn-small" id="clearMeasure">Törlés</button>
+  </div>
+
+  <!-- Pub Crawl panel -->
+  <div class="distance-panel crawl-panel" id="crawlPanel">
+    <div class="distance-header">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>Kocsmatúra</span>
+      <button class="btn-close" id="closeCrawl">&times;</button>
+    </div>
+    <div class="crawl-list" id="crawlList">Nincs hely kiválasztva</div>
+    <button class="btn-small" id="clearCrawl">Túra törlése</button>
   </div>
 
   <!-- Measure toggle -->

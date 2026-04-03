@@ -6,7 +6,10 @@ const PUBS = [
     rating: 4.5,
     desc: "Budapest legelső és leghíresebb romkocsmája. Óriási, többszintes tér, élőzene, vásár vasárnap.",
     lat: 47.4964,
-    lng: 19.0618
+    lng: 19.0618,
+    price: 3,
+    hours: { open: 12, close: 4 },
+    image: "https://picsum.photos/seed/SzimplaKert/400/300"
   },
   {
     name: "Élesztőház",
@@ -15,7 +18,10 @@ const PUBS = [
     rating: 4.6,
     desc: "A hazai kraftsör-forradalom origója. 30 sörcsap kizárólag magyar főzdékkel, street food udvarral.",
     lat: 47.4875,
-    lng: 19.0700
+    lng: 19.0700,
+    price: 3,
+    hours: { open: 15, close: 2 },
+    image: "https://picsum.photos/seed/Elesztohaz/400/300"
   },
   {
     name: "Ibolya Espresso",
@@ -24,7 +30,10 @@ const PUBS = [
     rating: 4.3,
     desc: "1968 óta működő retró presszó a Ferenciek terén. Legendás melegszendvics, Bambi üdítő.",
     lat: 47.4928,
-    lng: 19.0552
+    lng: 19.0552,
+    price: 2,
+    hours: { open: 10, close: 0 },
+    image: "https://picsum.photos/seed/IbolyaEspresso/400/300"
   },
   {
     name: "Mátra Borozó",
@@ -33,7 +42,10 @@ const PUBS = [
     rating: 4.4,
     desc: "Buda legautentikusabb borozója 1948 óta. Lambériás falak, kanálmért bor, zsíros kenyér.",
     lat: 47.4985,
-    lng: 19.0363
+    lng: 19.0363,
+    price: 1,
+    hours: { open: 12, close: 22 },
+    image: "https://picsum.photos/seed/MatraBorozo/400/300"
   },
   {
     name: "Kisüzem",
@@ -42,7 +54,10 @@ const PUBS = [
     rating: 4.5,
     desc: "A bulinegyed biztos pontja, közel 100 féle rummal. Nappal kávéház, este pezsgő kocsma.",
     lat: 47.4966,
-    lng: 19.0641
+    lng: 19.0641,
+    price: 2,
+    hours: { open: 13, close: 2 },
+    image: "https://picsum.photos/seed/Kisuzem/400/300"
   },
   {
     name: "Fekete Kutya",
@@ -51,7 +66,10 @@ const PUBS = [
     rating: 4.6,
     desc: "Kultúrkocsma a bulinegyed szívében. Csúcsminőségű sörök, jó borok, önazonos hangulat.",
     lat: 47.4980,
-    lng: 19.0650
+    lng: 19.0650,
+    price: 2,
+    hours: { open: 16, close: 2 },
+    image: "https://picsum.photos/seed/FeketeKutya/400/300"
   },
   {
     name: "Keleti Waiting Room",
@@ -60,7 +78,10 @@ const PUBS = [
     rating: 4.5,
     desc: "Underground hangulatú craft sör paradicsom a Keleti mellett. 30 csapolt és üveges sör.",
     lat: 47.4990,
-    lng: 19.0759
+    lng: 19.0759,
+    price: 2,
+    hours: { open: 15, close: 0 },
+    image: "https://picsum.photos/seed/KeletiWaitingRoom/400/300"
   },
   {
     name: "Hintaló Iszoda",
@@ -69,7 +90,10 @@ const PUBS = [
     rating: 4.4,
     desc: "A város egyetlen iszodája. Nagyi nappali hangulat, koktélok és változó pop-up konyha.",
     lat: 47.4940,
-    lng: 19.0706
+    lng: 19.0706,
+    price: 2,
+    hours: { open: 17, close: 1 },
+    image: "https://picsum.photos/seed/HintaloIszoda/400/300"
   },
   {
     name: "Tücsök Sörkert",
@@ -78,7 +102,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Zugló legendás, 70+ éves kerthelyiséges kocsmája. Szurkolás, grill, retró hangulat.",
     lat: 47.5082,
-    lng: 19.0860
+    lng: 19.0860,
+    price: 2,
+    hours: { open: 14, close: 23 },
+    image: "https://picsum.photos/seed/TucsokSorkert/400/300"
   },
   {
     name: "Lámpás",
@@ -87,7 +114,10 @@ const PUBS = [
     rating: 4.4,
     desc: "Kultikus pincekocsma és koncerthelyszín. 15 éve minden este élőzene belépő nélkül.",
     lat: 47.4982,
-    lng: 19.0645
+    lng: 19.0645,
+    price: 2,
+    hours: { open: 18, close: 4 },
+    image: "https://picsum.photos/seed/Lampas/400/300"
   },
   {
     name: "Libella Kávézó",
@@ -96,7 +126,10 @@ const PUBS = [
     rating: 4.3,
     desc: "30 éves retró kocsma a Bartók Béla út mellett. Kutya-, bicikli- és emberbarát.",
     lat: 47.4748,
-    lng: 19.0563
+    lng: 19.0563,
+    price: 2,
+    hours: { open: 10, close: 0 },
+    image: "https://picsum.photos/seed/LibellaKavezo/400/300"
   },
   {
     name: "Kiadó Kocsma",
@@ -105,7 +138,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Budapest egyik legismertebb pub-ja a Jókai téren. Nemzetközi konyha, barátságos hangulat.",
     lat: 47.5040,
-    lng: 19.0604
+    lng: 19.0604,
+    price: 3,
+    hours: { open: 12, close: 1 },
+    image: "https://picsum.photos/seed/KiadoKocsma/400/300"
   },
   {
     name: "Anker't",
@@ -114,7 +150,10 @@ const PUBS = [
     rating: 4.2,
     desc: "Menő romkocsma élő showkkal és open mic estekkel. A budapesti underground kedvence.",
     lat: 47.5020,
-    lng: 19.0614
+    lng: 19.0614,
+    price: 3,
+    hours: { open: 16, close: 3 },
+    image: "https://picsum.photos/seed/Ankert/400/300"
   },
   {
     name: "Kuplung",
@@ -123,7 +162,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Underground dekorációjú romkocsma graffitikkel. Kiváló konyha és hideg sör.",
     lat: 47.4997,
-    lng: 19.0630
+    lng: 19.0630,
+    price: 3,
+    hours: { open: 17, close: 4 },
+    image: "https://picsum.photos/seed/Kuplung/400/300"
   },
   {
     name: "Ellátó Kert",
@@ -132,7 +174,10 @@ const PUBS = [
     rating: 4.2,
     desc: "Mexikói hangulatú, nyitott udvaros romkocsma a Kazinczy utcában. Csocsó, lazulás.",
     lat: 47.4962,
-    lng: 19.0627
+    lng: 19.0627,
+    price: 3,
+    hours: { open: 16, close: 3 },
+    image: "https://picsum.photos/seed/EllatoKert/400/300"
   },
   {
     name: "Csendes Létterem",
@@ -141,7 +186,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Vintage bár & kávézó egyedi dekorral. A falakon szórakoztató feliratokkal teli.",
     lat: 47.4922,
-    lng: 19.0574
+    lng: 19.0574,
+    price: 2,
+    hours: { open: 12, close: 0 },
+    image: "https://picsum.photos/seed/CsendesLetterem/400/300"
   },
   {
     name: "Legfelsőbb Beeróság",
@@ -150,7 +198,10 @@ const PUBS = [
     rating: 4.5,
     desc: "A sörök szerelmeseinek Mekkája. Több száz söre van lager-től IPA-ig.",
     lat: 47.4963,
-    lng: 19.0623
+    lng: 19.0623,
+    price: 3,
+    hours: { open: 16, close: 2 },
+    image: "https://picsum.photos/seed/LegfelsobbBeerosag/400/300"
   },
   {
     name: "CDFŰ Kultúrpince",
@@ -159,7 +210,10 @@ const PUBS = [
     rating: 4.6,
     desc: "Rejtett pincekocsma bőséges rum- és whiskeykínálattal, darts terem.",
     lat: 47.4905,
-    lng: 19.0588
+    lng: 19.0588,
+    price: 2,
+    hours: { open: 16, close: 0 },
+    image: "https://picsum.photos/seed/CDFU/400/300"
   },
   {
     name: "Cintányéros Borozó",
@@ -168,7 +222,10 @@ const PUBS = [
     rating: 4.8,
     desc: "A Corvin-negyed rejtett gyöngyszeme. Hagyományos magyar borok intim környezetben.",
     lat: 47.4893,
-    lng: 19.0637
+    lng: 19.0637,
+    price: 2,
+    hours: { open: 17, close: 23 },
+    image: "https://picsum.photos/seed/Cintanyeros/400/300"
   },
   {
     name: "Crafty Bar",
@@ -177,7 +234,10 @@ const PUBS = [
     rating: 4.4,
     desc: "Magyar kézműves sörök kedvelőinek. Csendes, de élénk környék nyári estéken.",
     lat: 47.4860,
-    lng: 19.0678
+    lng: 19.0678,
+    price: 2,
+    hours: { open: 16, close: 0 },
+    image: "https://picsum.photos/seed/CraftyBar/400/300"
   },
   {
     name: "Mazel Tov",
@@ -186,7 +246,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Stílusos, tágas kulturális tér a zsidónegyedben. Remek koktélok és ételek.",
     lat: 47.4975,
-    lng: 19.0665
+    lng: 19.0665,
+    price: 4,
+    hours: { open: 12, close: 1 },
+    image: "https://picsum.photos/seed/MazelTov/400/300"
   },
   {
     name: "Tik-Tak Presszó",
@@ -195,7 +258,10 @@ const PUBS = [
     rating: 4.4,
     desc: "Régi budai presszó hangulat, bővülő whiskey-, pálinka- és sörkínálattal.",
     lat: 47.4946,
-    lng: 19.0218
+    lng: 19.0218,
+    price: 1,
+    hours: { open: 10, close: 23 },
+    image: "https://picsum.photos/seed/TikTak/400/300"
   },
   {
     name: "Szomjas Hajó",
@@ -204,7 +270,10 @@ const PUBS = [
     rating: 4.2,
     desc: "Ikonikus hajókocsma a Duna-parton. Sörök, koktélok, nyári hangulat.",
     lat: 47.4722,
-    lng: 19.0569
+    lng: 19.0569,
+    price: 2,
+    hours: { open: 14, close: 2 },
+    image: "https://picsum.photos/seed/SzomjasHajo/400/300"
   },
   {
     name: "Dürer Kert",
@@ -213,7 +282,10 @@ const PUBS = [
     rating: 4.2,
     desc: "Koncerthelyszín és romkocsma egyben. Élőzene, DJ estek, alternatív kultúra.",
     lat: 47.4998,
-    lng: 19.0666
+    lng: 19.0666,
+    price: 3,
+    hours: { open: 16, close: 4 },
+    image: "https://picsum.photos/seed/DurerKert/400/300"
   },
   {
     name: "A Grund",
@@ -222,7 +294,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Családias hangulatú romkocsma sörkerttel. Jó italok, nyugodt atmoszféra.",
     lat: 47.4945,
-    lng: 19.0690
+    lng: 19.0690,
+    price: 2,
+    hours: { open: 14, close: 0 },
+    image: "https://picsum.photos/seed/AGrund/400/300"
   },
   {
     name: "Kertem",
@@ -231,7 +306,10 @@ const PUBS = [
     rating: 4.0,
     desc: "Zöld udvaros romkocsma a bulinegyedben. Sörkert, koktélok, barbecue.",
     lat: 47.4983,
-    lng: 19.0638
+    lng: 19.0638,
+    price: 3,
+    hours: { open: 12, close: 2 },
+    image: "https://picsum.photos/seed/Kertem/400/300"
   },
   {
     name: "Madhouse",
@@ -240,7 +318,10 @@ const PUBS = [
     rating: 4.7,
     desc: "Budapest legjobban értékelt sörözője. Kiváló craft sörök és kacsa ételek.",
     lat: 47.4914,
-    lng: 19.0530
+    lng: 19.0530,
+    price: 4,
+    hours: { open: 11, close: 0 },
+    image: "https://picsum.photos/seed/Madhouse/400/300"
   },
   {
     name: "Hops Beer Bar",
@@ -249,7 +330,10 @@ const PUBS = [
     rating: 4.5,
     desc: "A belváros rejtett gyöngyszeme. Kézműves sörök, barátságos és laza hangulat.",
     lat: 47.4855,
-    lng: 19.0631
+    lng: 19.0631,
+    price: 3,
+    hours: { open: 16, close: 2 },
+    image: "https://picsum.photos/seed/HopsBeerBar/400/300"
   },
   {
     name: "Dzzs Bár",
@@ -258,7 +342,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Budapesti fiatalok kultikus kocsmája, igazi romkocsma hangulattal.",
     lat: 47.4925,
-    lng: 19.0700
+    lng: 19.0700,
+    price: 2,
+    hours: { open: 18, close: 3 },
+    image: "https://picsum.photos/seed/DzzsBar/400/300"
   },
   {
     name: "Pótkulcs",
@@ -267,7 +354,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Egyetemisták kedvence a Corvin-negyed mellett. Barátságos árak, jó zene.",
     lat: 47.4882,
-    lng: 19.0658
+    lng: 19.0658,
+    price: 1,
+    hours: { open: 16, close: 1 },
+    image: "https://picsum.photos/seed/Potkulcs/400/300"
   },
   {
     name: "Doblo Wine Bar",
@@ -276,7 +366,10 @@ const PUBS = [
     rating: 4.4,
     desc: "A zsidónegyedben rejtőzködő borozó. Kiváló magyar borok, rusztikus belső.",
     lat: 47.4984,
-    lng: 19.0637
+    lng: 19.0637,
+    price: 4,
+    hours: { open: 17, close: 0 },
+    image: "https://picsum.photos/seed/Doblo/400/300"
   },
   {
     name: "Corvintető",
@@ -285,7 +378,10 @@ const PUBS = [
     rating: 4.1,
     desc: "Tetőteraszos szórakozóhely gyönyörű kilátással. Techno zene napfelkeltéig.",
     lat: 47.4960,
-    lng: 19.0735
+    lng: 19.0735,
+    price: 3,
+    hours: { open: 22, close: 5 },
+    image: "https://picsum.photos/seed/Corvinteto/400/300"
   },
   {
     name: "Léhűtő",
@@ -294,7 +390,10 @@ const PUBS = [
     rating: 4.3,
     desc: "Kézműves söröző a Tűzoltó utcában. Romkocsmás sörkert, lazulásra tökéletes.",
     lat: 47.4878,
-    lng: 19.0695
+    lng: 19.0695,
+    price: 2,
+    hours: { open: 15, close: 1 },
+    image: "https://picsum.photos/seed/Lehuto/400/300"
   },
   {
     name: "Trapéz",
@@ -303,7 +402,10 @@ const PUBS = [
     rating: 4.9,
     desc: "Kiváló minősítésű bár romkocsma stílusban. Koktélok és sörkínálat.",
     lat: 47.4974,
-    lng: 19.0655
+    lng: 19.0655,
+    price: 2,
+    hours: { open: 16, close: 3 },
+    image: "https://picsum.photos/seed/Trapez/400/300"
   },
   {
     name: "Pinyó Klub",
@@ -312,6 +414,9 @@ const PUBS = [
     rating: 4.3,
     desc: "Romkocsma és söröző a VIII. kerületben. Megfizethető italok, jó társaság.",
     lat: 47.4900,
-    lng: 19.0720
+    lng: 19.0720,
+    price: 1,
+    hours: { open: 12, close: 23 },
+    image: "https://picsum.photos/seed/PinyoKlub/400/300"
   }
 ];
